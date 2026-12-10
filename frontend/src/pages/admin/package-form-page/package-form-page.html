@@ -12,6 +12,71 @@
             [activeLabel]="activeLabel" [activeKind]="activeKind" [loading]="isSaving" [disabled]="isSaving"
             (fieldChange)="onFieldChange($event)" (saved)="onSubmit()" (cancelled)="onCancel()"
             (activeToggled)="onToggleActive()" />
+
+        <section class="kz-panel composition-panel">
+            <h3 class="composition-title">{{ COMPOSITION_TITLE }}</h3>
+
+            @if (!isEditing) {
+                <p class="kz-muted">{{ COMPOSITION_CREATE_HINT }}</p>
+            }
+            @else {
+                <div class="composition-grid">
+                    <div class="composition-column">
+                        <h4>{{ FLIGHTS_TITLE }}</h4>
+
+                        <div class="composition-add">
+                            <kz-field [label]="FLIGHT_SELECT_LABEL" name="flightId" [type]="SELECT_TYPE"
+                                [value]="selectedFlightId" [options]="flightOptions" [disabled]="isComposing"
+                                (valueChange)="onFlightSelected($event)" />
+                            <kz-btn [label]="ADD_LABEL" [kind]="ADD_KIND" [loading]="isComposing"
+                                [disabled]="selectedFlightId.length === 0" (clicked)="onAddFlight()" />
+                        </div>
+
+                        @if (composition.flights.length === 0) {
+                            <p class="kz-muted">{{ NO_FLIGHTS_LABEL }}</p>
+                        }
+                        @else {
+                            <ul class="composition-list">
+                                @for (flight of composition.flights; track flight.id) {
+                                    <li class="composition-item">
+                                        <span>{{ flightLabel(flight) }}</span>
+                                        <kz-btn [label]="REMOVE_LABEL" [kind]="REMOVE_KIND" [disabled]="isComposing"
+                                            (clicked)="onRemoveFlight(flight)" />
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </div>
+
+                    <div class="composition-column">
+                        <h4>{{ EXCURSIONS_TITLE }}</h4>
+
+                        <div class="composition-add">
+                            <kz-field [label]="EXCURSION_SELECT_LABEL" name="excursionId" [type]="SELECT_TYPE"
+                                [value]="selectedExcursionId" [options]="excursionOptions" [disabled]="isComposing"
+                                (valueChange)="onExcursionSelected($event)" />
+                            <kz-btn [label]="ADD_LABEL" [kind]="ADD_KIND" [loading]="isComposing"
+                                [disabled]="selectedExcursionId.length === 0" (clicked)="onAddExcursion()" />
+                        </div>
+
+                        @if (composition.excursions.length === 0) {
+                            <p class="kz-muted">{{ NO_EXCURSIONS_LABEL }}</p>
+                        }
+                        @else {
+                            <ul class="composition-list">
+                                @for (excursion of composition.excursions; track excursion.id) {
+                                    <li class="composition-item">
+                                        <span>{{ excursionLabel(excursion) }}</span>
+                                        <kz-btn [label]="REMOVE_LABEL" [kind]="REMOVE_KIND" [disabled]="isComposing"
+                                            (clicked)="onRemoveExcursion(excursion)" />
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                </div>
+            }
+        </section>
     }
 
     <kz-error-popup [open]="errorMessage.length > 0" [message]="errorMessage"
