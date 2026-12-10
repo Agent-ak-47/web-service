@@ -5,3 +5,57 @@
 .kz-page {
     width: 100%;
 }
+.composition-panel {
+    margin-top: var(--space-5);
+}
+
+.composition-title {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    color: var(--text-muted);
+}
+
+.composition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.composition-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.composition-add {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-3);
+}
+
+.composition-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.composition-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md, var(--radius-lg));
+}
+
+@media (max-width: 700px) {
+    .composition-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
